@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс · Вместе — концепты оформления</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+html, body { margin: 0; height: 100%; background: #08090B; color: #ECEEF2; font-family: 'Golos Text', system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+body { display: flex; flex-direction: column; }
+* { box-sizing: border-box; }
+button, a { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #4B63E6; outline-offset: 2px; }
+.bar { flex: none; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding: 10px 14px; background: #101216; border-bottom: 1px solid rgba(255,255,255,.07); }
+.title { font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; margin-right: 4px; }
+.group { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: #0B0C0F; flex-wrap: wrap; }
+.group button, .group a { height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: #A6ACB7; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center;
+  transition: background-color 160ms cubic-bezier(.23,1,.32,1), color 160ms cubic-bezier(.23,1,.32,1); }
+.group button:hover, .group a:hover { color: #ECEEF2; }
+.group .on { background: #2B2F38; color: #ECEEF2; }
+.group .dir b { font-weight: 600; margin-right: 6px; }
+.sw { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: #A6ACB7; white-space: nowrap; }
+.sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sw .t { position: relative; width: 38px; height: 22px; border-radius: 11px; background: rgba(255,255,255,.18); transition: background-color 220ms cubic-bezier(.23,1,.32,1); }
+.sw .t::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 320ms linear(0, .1 2.5%, .36 7%, .68 13%, .9 19%, 1.02 26%, 1.045 32%, 1.03 40%, 1.005 52%, .998 65%, 1); }
+.sw input:checked + .t { background: #4B63E6; }
+.sw input:checked + .t::after { transform: translateX(16px); }
+.sw input:focus-visible + .t { outline: 2px solid #4B63E6; outline-offset: 2px; }
+.right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.lnk { height: 34px; padding: 0 12px; border-radius: 9px; background: #22252D; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; transition: background-color 160ms; }
+.lnk:hover { background: #2B2F38; }
+.lnk.on { background: #4B63E6; color: #fff; }
+.hint { flex: none; padding: 6px 14px; font-size: 12.5px; color: #8A909C; background: #101216; border-bottom: 1px solid rgba(255,255,255,.05); }
+@media (max-width: 1280px) { .hint { display: none; } }
+@media (max-width: 1100px) { .title { display: none; } .bar { gap: 8px 10px; padding: 8px 10px; } .group button, .group a { padding: 0 10px; } }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: #0D0E11; }
+</style>
+</head>
+<body>
+<div class="bar">
+<span class="title">Пульс · Вместе — концепты оформления</span>
+<div class="group" id="dirs" role="radiogroup" aria-label="Направление">
+<button class="dir" data-v="A" role="radio"><b>A</b>Линза</button>
+<button class="dir" data-v="B" role="radio"><b>B</b>Тихая студия</button>
+<button class="dir" data-v="C" role="radio"><b>C</b>Зал</button>
+</div>
+<div class="group" id="screens" role="radiogroup" aria-label="Экран">
+<button data-s="room" role="radio">Комната</button>
+<button data-s="people" role="radio">Участники</button>
+<button data-s="waiting" role="radio">Соединение</button>
+<button data-s="home" role="radio">Главная</button>
+<button data-s="pick" role="radio">Что смотрим</button>
+<button data-s="invite" role="radio">Приглашение</button>
+<button data-s="settings" role="radio">Настройки</button>
+</div>
+<label class="sw"><input type="checkbox" id="fx"><span class="t"></span>Сдержанные эффекты</label>
+<div class="right">
+<a class="lnk" id="motion" href="#motion">Движение</a>
+<a class="lnk" id="solo" href="app.html" target="_blank" rel="noopener">Открыть отдельно</a>
+</div>
+</div>
+<div class="hint" id="hint">Всё нажимается: комнаты слева, вкладки, меню качества, шкала, пауза, окна, настройки. Панель плеера в A и C прячется, если не двигать мышь.</div>
+<iframe id="view" title="Концепт"></iframe>
+<script>
+(function () {
+  var st = { v: 'A', s: 'room', fx: false, motion: false };
+  var frame = document.getElementById('view');
+  function read() {
+    var h = location.hash.replace('#', '');
+    if (h === 'motion') { st.motion = true; return; }
+    st.motion = false;
+    var p = h.split('/');
+    if (['A', 'B', 'C'].indexOf(p[0]) >= 0) st.v = p[0];
+    if (['room', 'people', 'waiting', 'home', 'pick', 'invite', 'settings'].indexOf(p[1]) >= 0) st.s = p[1];
+    st.fx = p[2] === 'reduced';
+  }
+  function src() {
+    var fx = st.fx ? 'reduced' : 'full';
+    return st.motion ? 'motion.html?fx=' + fx : 'app.html?v=' + st.v + '&s=' + st.s + '&fx=' + fx;
+  }
+  function apply() {
+    var url = src();
+    if (frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+    document.getElementById('solo').setAttribute('href', url);
+    document.getElementById('motion').classList.toggle('on', st.motion);
+    document.getElementById('fx').checked = st.fx;
+    document.getElementById('hint').hidden = st.motion;
+    [].forEach.call(document.querySelectorAll('#dirs button'), function (b) {
+      var on = !st.motion && b.dataset.v === st.v; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+    });
+    [].forEach.call(document.querySelectorAll('#screens button'), function (b) {
+      var on = !st.motion && b.dataset.s === st.s; b.classList.toggle('on', on); b.setAttribute('aria-checked', on);
+    });
+  }
+  function go() {
+    var h = st.motion ? '#motion' : '#' + st.v + '/' + st.s + (st.fx ? '/reduced' : '');
+    if (location.hash !== h) location.hash = h; else apply();
+  }
+  document.getElementById('dirs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; st.motion = false; st.v = b.dataset.v; go();
+  });
+  document.getElementById('screens').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; st.motion = false; st.s = b.dataset.s; go();
+  });
+  document.getElementById('fx').addEventListener('change', function (e) {
+    st.fx = e.target.checked;
+    if (st.motion) apply(); else go();
+  });
+  window.addEventListener('hashchange', function () { read(); apply(); });
+  read(); apply();
+})();
+</script>
+</body>
+</html>

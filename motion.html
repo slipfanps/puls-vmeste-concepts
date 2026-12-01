@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пульс · Вместе — движение</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="puls.css">
+<style>
+html, body { margin: 0; background: #0D0E11; }
+.app.lab { box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 40px 48px 56px; display: flex; flex-direction: column; gap: 28px; }
+.lab-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.lab-t h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.lab-t p { margin-top: 6px !important; font-size: 15px; color: var(--tx2); }
+.lab-ctl { display: flex; gap: 10px; align-items: center; }
+.lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.lab-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.card { background: var(--s1); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--line); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.card h2 { font-size: 16px; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card.sm { min-height: 150px; padding: 18px 20px; gap: 14px; }
+.card.md { min-height: 210px; padding: 18px 20px; gap: 14px; }
+.card.md2 { min-height: 200px; padding: 18px 20px; gap: 14px; overflow: hidden; }
+.cap { font-size: 13px; color: var(--tx2); }
+.line { display: flex; align-items: center; gap: 14px; }
+.drow { display: grid; grid-template-columns: 64px 200px minmax(0, 1fr); gap: 14px; align-items: center; }
+.drow .use { font-size: 13px; color: var(--tx2); }
+.k { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.crow { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: center; }
+.cn { display: flex; flex-direction: column; }
+.cn b { font-size: 14px; font-weight: 500; }
+.cn span { font-size: 12.5px; color: var(--tx2); }
+.lane { position: relative; height: 28px; border-radius: 14px; background: rgba(255,255,255,.04); overflow: hidden; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 14px; background: rgba(255,255,255,.14); }
+.lane.go .fill { width: 100%; }
+.ball { position: absolute; left: 4px; right: 24px; top: 4px; height: 20px; }
+.ball::before { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--acc); }
+.lane.go .ball { transform: translateX(100%); }
+.pava.big, .pava.big .ava { width: 56px; height: 56px; font-size: 20px; }
+.who2 { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.who2 b { font-weight: 500; }
+.tstack { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mini-dlg { position: absolute; inset: auto 20px 18px 20px; display: block; padding: 0; z-index: 2; }
+.mini-dlg .dlg { padding: 14px 16px; gap: 6px; border-radius: 16px; }
+.code2 { font-size: 22px; letter-spacing: .14em; }
+.rules ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #C9CDD5; line-height: 1.45; }
+@media (max-width: 1180px) {
+  .app.lab { padding: 28px 24px 40px; }
+  .lab-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .drow { grid-template-columns: 56px minmax(0, 1fr); }
+  .drow .lane { grid-column: 1 / -1; }
+  .crow { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="motion.js"></script>
+</body>
+</html>
